@@ -1,0 +1,267 @@
+:root {
+    --nav-color: #1f2937;
+    --secondary-text: #e5e7eb;
+    --success-button: #149914;
+    --danger-button: #d10505;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+} */
+
+.nav {
+    display: flex;
+    align-items: center;
+    background-color: var(--nav-color);
+    height: 75px;
+}
+
+.nav img {
+    width: 50px;
+    height: auto;
+    border-radius: 50%;
+    margin: 0 1em;
+}
+
+.nav ul {
+    display: flex;
+    list-style-type: none;
+}
+
+.nav-items {
+    margin: 0 1em;
+    font-size: 1.1em;
+}
+
+.nav-items a {
+    text-decoration: none;
+    color: var(--secondary-text);
+}
+
+.nav-items a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 1 1 auto;
+    padding: 0 100px;
+    text-align: center;
+    height: 100vh;
+}
+
+#cards-container {
+    margin: 2em 2em;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2em 1em;
+    place-items: center;
+}
+
+.post-card {
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    height: 200px;
+    width: 300px;
+    transform: scale(1);
+    transition: transform .2s ease-in-out;
+    margin-bottom: 1em;
+}
+
+.post-card>.post-entry p {
+  display: -webkit-box;
+  line-clamp: 6;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  margin-top: .5em;
+}
+
+.post-card:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+.post-entry, .post-content {
+    margin: 1em;
+}
+
+.post-entry h2>a {
+    text-decoration: none;
+}
+
+.post-entry h2>a:hover {
+    color: blue;
+    text-decoration: underline;
+}
+
+#create-button {
+    position: fixed;
+    top: 87%;
+    left: 85%;
+    z-index: 1000;
+}
+
+#create-button>a button {
+    border-radius: 25px;
+    border: none;
+    height: 50px;
+    width: 150px;
+    font-weight: bold;
+    font-size: .9em;
+    background-color: var(--success-button);
+    color: var(--secondary-text);
+    cursor: pointer;
+    transform: scale(1);
+    transition: transform .2s ease-in-out;
+}
+
+#create-button>a button:hover {
+    transform: scale(1.1);
+}
+
+.post-container, .create-view-container, .update-view-container, .delete-view-container {
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+}
+
+.blog-detail-button {
+    margin: 0 .7em;
+}
+
+.blog-detail-button button {
+    width: 125px;
+    height: 50px;
+    color: var(--secondary-text);
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: 450;
+    transform: scale(1);
+    transition: transform .2s ease-in-out;
+}
+
+.blog-detail-button button:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+.post-content {
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+    padding: 1.5em;
+}
+
+.post-footer {
+    margin-left: auto;
+    margin-right: 1em;
+    margin-top: .5em;
+}
+
+.delete-button {
+    background-color: var(--danger-button);
+}
+
+.edit-button {
+    background-color: var(--success-button);
+}
+
+#new-post-header, #update-post-header {
+    margin: .5em 0 0 0;
+    text-align: center;
+}
+
+.blog-form, .delete-form {
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+    padding: 1.5em;
+    margin: 1em 0;
+    display: flex;
+    flex-direction: column;
+    width: 750px;
+    align-self: center;
+}
+
+.save-button, .confirm-button {
+    background-color: var(--success-button);
+    color: var(--secondary-text);
+    border: none;
+    border-radius: 30px;
+    width: 100px;
+    height: 40px;
+    font-size: 1.1em;
+    font-weight: 500;
+    transform: scale(1);
+    transition: transform .2s ease;
+}
+
+.save-button:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+hr {
+    margin: 1em 0;
+}
+
+.blog-form p {
+    margin: .5em 0;
+}
+
+.blog-form>p #id_title {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid gray;
+    border-radius: 5px;
+    font-size: 1em;
+    padding: 10px;
+}
+
+.blog-form>p #id_author {
+    border-radius: 5px;
+    height: 25px;
+    width: 150px;
+}
+
+.blog-form>p #id_body {
+    resize: vertical;
+    box-sizing: border-box;
+    min-height: 50px;
+    max-height: 150px;
+    width: 100%;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.delete-form h4, p, .confirm-button {
+    margin: .5em 0;
+}
+
+.confirm-button {
+    transform: scale(1);
+    transition: transform .2s ease;
+}
+
+.confirm-button:hover {
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+.delete-view-header {
+    text-align: center;
+    margin: 1em 0 .5em 0;
+}

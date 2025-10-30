@@ -1,0 +1,13 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<div class="create-view-container">
+    <h1 id="new-post-header">New Post</h1>
+    <form action="{% url 'blog_create' %}" method="post" class="blog-form">
+        {% csrf_token %}
+        {{form.as_p}}
+        <hr>
+        <input type="submit" value="Save" class="save-button">
+    </form>
+</div>
+{% endblock content %}
